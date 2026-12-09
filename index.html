@@ -1,202 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="Coco Coding" />
-  <meta property="og:description" content="Aplikasi chat langsung hanya tinggal masukkan nomer whatsapp" />
-  <meta property="og:url" content="https://alifsaddambuana.github.io/" />
-  <meta property="og:image" content="https://github.com/alifSaddamBuana/alifSaddamBuana.github.io/blob/master/login.png" />
-  <meta property="og:image:width" content="200" />
-  <meta property="og:image:height" content="200" />	
-  <title>COCO CODING</title>
+  <meta charset="UTF-8" />
+  <title>CRUD Tanpa Database</title>
   <style>
-    body {
-	background-color: #e9e9e9;
-	font-family: 'Montserrat', sans-serif;
-	font-size: 16px;
-	line-height: 1.25;
-	letter-spacing: 1px;
-}
-
-* {
-	box-sizing: border-box;
-	transition: .25s all ease;
-}
-
-.login-container {
-	display: block;
-	position: relative;
-	z-index: 0;
-	margin: 4rem auto 0;
-  padding: 5rem 4rem 0 4rem;
-	width: 100%;
-	max-width: 525px;
-	min-height: 475px;
-	background-image: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/283591/login-background.jpg);
-	box-shadow: 0 50px 70px -20px rgba(0, 0, 0, 0.85);
-}
-
-.login-container:after {
-	content: '';
-	display: inline-block;
-	position: absolute;
-	z-index: 0;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	left: 0;
-	background-image: radial-gradient(ellipse at left bottom, rgba(22, 24, 47, 1) 0%,rgba(38, 20, 72, .9) 59%, rgba(17, 27, 75, .9) 100%);
-	box-shadow: 0 -20px 150px -20px rgba(0, 0, 0, 0.5);
-}
-
-.form-login {
-	position: relative;
-	z-index: 1;
-  padding-bottom: 4.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.login-nav {
-	position: relative;
-	padding: 0;
-	margin: 0 0 6em 1rem;
-}
-
-.login-nav__item {
-	list-style: none;
-	display: inline-block;
-}
-
-.login-nav__item + .login-nav__item {
-	margin-left: 2.25rem;
-}
-
-.login-nav__item a {
-	position: relative;
-	color: rgba(255, 255, 255, 0.5);
-	text-decoration: none;
-	text-transform: uppercase;
-	font-weight: 500;
-	font-size: 1.25rem;
-	padding-bottom: .5rem;
-	transition: .20s all ease;
-}
-
-.login-nav__item.active a,
-.login-nav__item a:hover{
-	color: #ffffff;
-	transition: .15s all ease;
-}
-
-.login-nav__item a:after {
-	content: '';
-  display: inline-block;
-  height: 10px;
-  background-color: rgb(255, 255, 255);
-  position: absolute;
-  right: 100%;
-  bottom: -1px;
-  left: 0;
-  border-radius: 50%;
-  transition: .15s all ease;
-}
-
-.login-nav__item a:hover:after,
-.login-nav__item.active a:after{
-	background-color: rgb(17, 97, 237);
-	height: 2px;
-	right: 0;
-	bottom: 2px;
-	border-radius: 0;
-	transition: .20s all ease;
-}
-.login__label {
-	display: block;
-	padding-left: 1rem;
-}
-
-.login__label{
-	color: rgba(255, 255, 255, 0.5);
-	text-transform: uppercase;
-	font-size: .75rem;
-	margin-bottom: 1rem;
-}
-
-.login__input {
-	color: white;
-	font-size: 1.15rem;
-	width: 100%;
-	padding: .5rem 1rem;
-	border: 2px solid transparent;
-	outline: none;
-	border-radius: 1.5rem;
-	background-color: rgba(255, 255, 255, 0.25);
-	letter-spacing: 1px;
-}
-
-.login__input:hover,
-.login__input:focus{
-	color: white;
-	border: 2px solid rgba(255, 255, 255, 0.5);
-	background-color: transparent;
-}
-
-.login__input + .login__label {
-	margin-top: 1.5rem;
-}
-
-.login__submit {
-	color: #ffffff;
-	font-size: 1rem;
-	font-family: 'Montserrat', sans-serif;
-	text-transform: uppercase;
-	letter-spacing: 1px;
-	margin-top: 1rem;
-	padding: .75rem;
-	border-radius: 2rem;
-	display: block;
-	width: 100%;
-	background-color: rgba(17, 97, 237, .75);
-	border: none;
-	cursor: pointer;
-}
-
-.login__submit:hover {
-	background-color: rgba(17, 97, 237, 1);
-}
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; }
+    input, button { padding: 8px; margin: 4px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
   </style>
 </head>
 <body>
-  <div class="login-container">
-    <form onSubmit="return false" class="form-login">
-      <ul class="login-nav">
-        <li class="login-nav__item active">
-          <a>Contact</a>
-        </li>
-      </ul>
-      <label for="nomor" class="login__label">
-        No.Whatsapp
-      </label>
-      <input class="login__input" type="text" onkeypress="return hanyaAngka(event)" value="62" name="nomor" id="nomor" maxlength="14" autocomplete="off" />
-      <button class="login__submit" id="chat" name="chat">Chat Now</button>
-    </form>
-  </div>
+  <h2>Daftar Tugas (CRUD localStorage)</h2>
+
+  <form id="crudForm">
+    <input type="hidden" id="editIndex" />
+    <input type="text" id="itemInput" placeholder="Masukkan item..." required />
+    <button type="submit" id="submitBtn">Tambah</button>
+    <button type="button" id="cancelBtn" style="display:none;">Batal</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Item</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <script>
+    const STORAGE_KEY = "crud_items_v1";
+    let items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    const form = document.getElementById("crudForm");
+    const itemInput = document.getElementById("itemInput");
+    const editIndex = document.getElementById("editIndex");
+    const submitBtn = document.getElementById("submitBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const tableBody = document.getElementById("tableBody");
+
+    function saveAndRender() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      renderTable();
+    }
+
+    function renderTable() {
+      tableBody.innerHTML = "";
+      items.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(item)}</td>
+          <td>
+            <button onclick="startEdit(${idx})">Edit</button>
+            <button onclick="deleteItem(${idx})">Hapus</button>
+          </td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = itemInput.value.trim();
+      if (!val) return;
+
+      const idx = editIndex.value;
+      if (idx === "") {
+        items.push(val); // Create
+      } else {
+        items[Number(idx)] = val; // Update
+        resetForm();
+      }
+      itemInput.value = "";
+      saveAndRender();
+    });
+
+    window.startEdit = (idx) => {
+      itemInput.value = items[idx];
+      editIndex.value = idx;
+      submitBtn.textContent = "Simpan";
+      cancelBtn.style.display = "inline-block";
+    };
+
+    window.deleteItem = (idx) => {
+      items.splice(idx, 1); // Delete
+      saveAndRender();
+    };
+
+    function resetForm() {
+      editIndex.value = "";
+      itemInput.value = "";
+      submitBtn.textContent = "Tambah";
+      cancelBtn.style.display = "none";
+    }
+
+    cancelBtn.addEventListener("click", resetForm);
+    renderTable(); // Read
+  </script>
 </body>
-<script type="text/javascript">
-  document.getElementById("chat").addEventListener("click", chatno);
-  
-  function hanyaAngka(evt) {
-    var charCode = (evt.which) ? evt.which : event.keyCode
-     if (charCode > 31 && (charCode < 48 || charCode > 57))
-      return false;
-    return true;
-  }
-      
-  function chatno(){
-      var no=document.getElementById("nomor").value;
-      window.location.href = "https://api.whatsapp.com/send?phone="+no+"&text=hallo";
-  }
-</script>
 </html>
